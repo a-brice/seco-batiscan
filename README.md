@@ -4,6 +4,8 @@ Turn a Luxembourg address into a **sourced pre-assessment dossier** for a buildi
 its 3D profile from public open data, plus the fire-safety obligations that apply to
 it, each backed by an official citation.
 
+> ⚠ **Limitation:** Addresses are limited to the commune of **Bertrange**. This is an MVP/POC — the BATI3D CityGML data for the whole country was too large to host on the server
+
 For the *why* (the SECO problem this solves) and the domain detail (pipeline steps,
 rules engine, context fields), see **[DOC.md](./DOC.md)**. This README is the
 developer-facing entry point: how to run it, repo layout, and the roadmap.

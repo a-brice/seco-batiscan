@@ -38,6 +38,7 @@ export default function Home() {
         <h1>BâtiScan LU</h1>
         <p className="subtitle">Pré-évaluation réglementaire de bâtiment</p>
       </header>
+      <p className="address-warning">⚠ Les adresses sont limitées à la commune de Bertrange pour cette v1</p>
 
       <AddressSearch onSearch={handleSearch} loading={loading} />
 
