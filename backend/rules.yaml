@@ -1,0 +1,1123 @@
+# =============================================================================
+# Catalogue d'obligations — Prévention incendie des bâtiments (Luxembourg).
+# Sous-ensemble dérivé des prescriptions ITM-SST 1501/1502/1503 (bâtiments bas,
+# moyens, élevés), ITM-SST 1504 (bureaux) et du guide CGDIS résidentiel/mixte.
+#
+# CHAMPS DE CONTEXTE UTILISÉS :
+#   categorie_hauteur : "bas" (<=7 m) | "moyen" (7-22 m) | "eleve" (>22 m)
+#   sous_type         : "A" | "B" | "C"
+#                       - bas   : A = 1 niveau sans local à sommeil ; B = 2 niveaux ou sommeil à l'étage
+#                       - eleve : A = 22-30 m ; B = 30-60 m ; C = 60-200 m
+#                       - (non utilisé pour les bâtiments moyens)
+#   hauteur_m                 : nombre (hauteur du dernier niveau exploitable)
+#   extinction_automatique    : booléen (présence de sprinklers)
+#   construction_biosourcee   : booléen (ossature bois / matériaux biosourcés)
+#   regime_bureaux            : booléen (le bâtiment relève d'ITM-SST 1504)
+#   regime_residentiel_mixte  : booléen (relève du guide CGDIS résidentiel/mixte)
+#   nb_unites_exploitation    : nombre (logements/commerces/bureaux)
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# STRUCTURE / STABILITÉ AU FEU
+# -----------------------------------------------------------------------------
+
+- id: incendie_structure_bas_a
+  domaine: Sécurité incendie
+  titre: Stabilité au feu de la structure — bâtiment bas type A
+  obligation: >
+    L'ossature (poteaux, poutres, murs porteurs) doit présenter une stabilité au
+    feu R 30 : elle continue de porter les charges sans s'effondrer pendant au
+    moins 30 minutes d'incendie.
+  reference:
+    texte: Prescriptions ITM-SST 1501 — Bâtiments bas
+    article: Art. 5.1.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, bas]
+      - [sous_type, ==, A]
+
+- id: incendie_structure_bas_b
+  domaine: Sécurité incendie
+  titre: Stabilité au feu de la structure — bâtiment bas type B
+  obligation: >
+    L'ossature doit présenter une stabilité au feu R 60 (reste stable 60 minutes).
+    Exigence renforcée par rapport au type A car il y a un niveau de plus et/ou
+    des personnes qui dorment (évacuation plus lente).
+  reference:
+    texte: Prescriptions ITM-SST 1501 — Bâtiments bas
+    article: Art. 5.1.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, bas]
+      - [sous_type, ==, B]
+
+- id: incendie_charpente_toiture_bas_moyen
+  domaine: Sécurité incendie
+  titre: Stabilité au feu de la charpente de toiture — bas et moyen
+  obligation: >
+    La charpente sous toiture doit être stable au feu R 30. Aucune exigence si le
+    bâtiment est intégralement protégé par une extinction automatique (sprinklers).
+    Les petits édicules légers en toiture ne sont pas concernés.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 — Bâtiments bas et moyens
+    article: Art. 5.1.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen]]
+
+- id: incendie_methode_calcul_stabilite
+  domaine: Sécurité incendie
+  titre: Méthode de justification de la résistance au feu
+  obligation: >
+    La tenue au feu de la structure se calcule selon les Eurocodes et leurs
+    annexes nationales luxembourgeoises, soit par approche prescriptive (feu
+    normalisé, courbe ISO 834), soit par approche performancielle (feu réel,
+    méthode d'ingénieur ITM-SST 1551, soumise à vérification des autorités).
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 5.1.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+# -----------------------------------------------------------------------------
+# ISOLEMENT PAR RAPPORT AUX BÂTIMENTS CONTIGUS
+# -----------------------------------------------------------------------------
+
+- id: incendie_isolement_bas
+  domaine: Sécurité incendie
+  titre: Mur de séparation avec le bâtiment voisin — bas
+  obligation: >
+    Le mur mitoyen séparant d'un bâtiment tiers doit être coupe-feu EI 90 (bloque
+    flammes et chaleur 90 min) et rester en place même si le reste du bâtiment
+    s'effondre. Atténuation en régime résidentiel/mixte : EI 30 (type A) ou
+    EI 60 (type B).
+  reference:
+    texte: Prescriptions ITM-SST 1501 — Bâtiments bas ; Guide CGDIS résidentiel/mixte
+    article: Art. 5.2.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, bas]
+
+- id: incendie_isolement_moyen
+  domaine: Sécurité incendie
+  titre: Mur de séparation avec le bâtiment voisin — moyen
+  obligation: >
+    Mur mitoyen coupe-feu EI 120 (bloque flammes et chaleur 2 h), stable seul même
+    en cas d'effondrement du reste du bâtiment. Atténuation résidentiel/mixte : EI 90.
+  reference:
+    texte: Prescriptions ITM-SST 1502 — Bâtiments moyens ; Guide CGDIS résidentiel/mixte
+    article: Art. 5.2.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, moyen]
+
+- id: incendie_isolement_eleve_a
+  domaine: Sécurité incendie
+  titre: Mur de séparation avec le bâtiment voisin — élevé type A
+  obligation: >
+    Mur mitoyen coupe-feu EI 120 vis-à-vis du bâtiment voisin, conçu pour rester
+    stable seul. Atténuation résidentiel/mixte : EI 90.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés ; Guide CGDIS résidentiel/mixte
+    article: Art. 5.2.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, ==, A]
+
+- id: incendie_isolement_eleve_bc
+  domaine: Sécurité incendie
+  titre: Mur de séparation avec le bâtiment voisin — élevé type B/C
+  obligation: >
+    Mur mitoyen coupe-feu EI 180 (3 h) : plus la tour est haute et longue à
+    évacuer, plus on retarde la propagation vers le voisin. Atténuation
+    résidentiel/mixte : EI 120.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés ; Guide CGDIS résidentiel/mixte
+    article: Art. 5.2.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, in, [B, C]]
+
+# -----------------------------------------------------------------------------
+# COMPARTIMENTAGE
+# -----------------------------------------------------------------------------
+
+- id: incendie_compartiment_taille
+  domaine: Sécurité incendie
+  titre: Découpage en grands compartiments coupe-feu
+  obligation: >
+    Le bâtiment est recoupé en compartiments étanches au feu au moins tous les
+    40 m dans les deux sens, sans dépasser 1 600 m². Seuils doublés (80 m /
+    3 200 m²) en présence de sprinklers (pour les bâtiments élevés : type A
+    seulement). Les murs de recoupement sont alignés à la verticale sur tous les
+    niveaux hors-sol.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.3.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_compartiment_murs_bas
+  domaine: Sécurité incendie
+  titre: Murs entre grands compartiments — bas
+  obligation: >
+    Mur porteur coupe-feu REI 60 (tient debout + bloque flammes et chaleur 60 min).
+    Communication via une porte coupe-feu et anti-fumée EI 60-C, ou un sas de deux
+    portes EI 30-C.
+  reference:
+    texte: Prescriptions ITM-SST 1501 — Bâtiments bas
+    article: Art. 7.3.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, bas]
+
+- id: incendie_compartiment_murs_moyen
+  domaine: Sécurité incendie
+  titre: Murs entre grands compartiments — moyen
+  obligation: >
+    Mur porteur coupe-feu REI 90. Communication via porte coupe-feu/anti-fumée
+    EI 90-C, ou sas de deux portes EI 30-C.
+  reference:
+    texte: Prescriptions ITM-SST 1502 — Bâtiments moyens
+    article: Art. 7.3.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, moyen]
+
+- id: incendie_compartiment_murs_eleve_a
+  domaine: Sécurité incendie
+  titre: Murs entre grands compartiments — élevé type A
+  obligation: >
+    Mur porteur coupe-feu REI 90. Communication via porte EI 90-C, ou sas de deux
+    portes EI 30-C.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.3.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, ==, A]
+
+- id: incendie_compartiment_murs_eleve_bc
+  domaine: Sécurité incendie
+  titre: Murs entre grands compartiments — élevé type B/C
+  obligation: >
+    Mur coupe-feu EI 120. Communication uniquement par un sas de deux portes
+    coupe-feu et anti-fumée EI 60-C (la simple porte n'est plus admise).
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.3.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, in, [B, C]]
+
+- id: incendie_planchers_bas_a
+  domaine: Sécurité incendie
+  titre: Séparation entre étages (planchers) — bas type A
+  obligation: >
+    Plancher coupe-feu porteur REI 30 : il porte les charges et bloque la montée du
+    feu vers l'étage supérieur pendant 30 min. Vaut aussi pour les dalles des
+    terrasses accessibles.
+  reference:
+    texte: Prescriptions ITM-SST 1501 — Bâtiments bas
+    article: Art. 7.3.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, bas]
+      - [sous_type, ==, A]
+
+- id: incendie_planchers_bas_b
+  domaine: Sécurité incendie
+  titre: Séparation entre étages (planchers) — bas type B
+  obligation: >
+    Plancher coupe-feu porteur REI 60 (bloque la propagation verticale 60 min).
+  reference:
+    texte: Prescriptions ITM-SST 1501 — Bâtiments bas
+    article: Art. 7.3.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, bas]
+      - [sous_type, ==, B]
+
+- id: incendie_planchers_moyen
+  domaine: Sécurité incendie
+  titre: Séparation entre étages (planchers) — moyen
+  obligation: >
+    Plancher coupe-feu porteur REI 90. Vaut aussi pour les dalles des terrasses en
+    toiture.
+  reference:
+    texte: Prescriptions ITM-SST 1502 — Bâtiments moyens
+    article: Art. 7.3.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, moyen]
+
+- id: incendie_planchers_eleve_a
+  domaine: Sécurité incendie
+  titre: Séparation entre étages (planchers) — élevé type A
+  obligation: >
+    Plancher coupe-feu porteur REI 90 (barrière horizontale de 90 min entre niveaux).
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.3.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, ==, A]
+
+- id: incendie_planchers_eleve_bc
+  domaine: Sécurité incendie
+  titre: Séparation entre étages (planchers) — élevé type B/C
+  obligation: >
+    Plancher coupe-feu porteur REI 120 (bloque la propagation verticale 2 h).
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.3.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, in, [B, C]]
+
+# -----------------------------------------------------------------------------
+# FAÇADES
+# -----------------------------------------------------------------------------
+
+- id: incendie_facade_flammes_eleve_a
+  domaine: Sécurité incendie
+  titre: Façade — limiter la remontée du feu par l'extérieur — élevé type A
+  obligation: >
+    Bandes pare-flamme E 60 (horizontales et verticales) entre ouvertures, pour
+    empêcher le feu sortant d'une fenêtre de rentrer à l'étage N+2. Exigence levée
+    si extinction automatique intégrale, sauf vis-à-vis d'un bâtiment tiers et
+    autour des cages d'escalier d'évacuation.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.2.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, ==, A]
+
+- id: incendie_facade_flammes_eleve_bc
+  domaine: Sécurité incendie
+  titre: Façade — limiter la remontée du feu par l'extérieur — élevé type B/C
+  obligation: >
+    Bandes pare-flamme E 90 (horizontales et verticales) entre ouvertures.
+    Mêmes exemptions que le type A en présence de sprinklers.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.2.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, in, [B, C]]
+
+- id: incendie_facade_hauteur_pleine_eleve
+  domaine: Sécurité incendie
+  titre: Façade — bande pleine entre fenêtres superposées — élevé
+  obligation: >
+    La somme allège + épaisseur de plancher + linteau + saillie doit valoir au
+    moins 1,00 m (type A) ou 1,20 m (type B). Si les fenêtres ne sont pas alignées,
+    la distance mesurée en diagonale doit être d'au moins 1 m.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 7.2.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+
+- id: incendie_facade_vis_a_vis_bas_moyen
+  domaine: Sécurité incendie
+  titre: Façades en vis-à-vis dans une même cour — bas et moyen
+  obligation: >
+    Si deux façades d'un même bâtiment se font face à moins de 5 m, l'une (vitrages
+    compris) doit être pare-flamme E 30. Non exigé si les baies sont décalées
+    horizontalement d'au moins 2 m, ou si le bâtiment est sprinklé.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 5.3.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+      - [categorie_hauteur, in, [bas, moyen]]
+
+- id: incendie_facade_surplomb_toiture
+  domaine: Sécurité incendie
+  titre: Façade dominant une toiture voisine
+  obligation: >
+    Empêcher le saut de flamme depuis une toiture surplombée, au choix : toiture
+    coupe-feu EI 90 sur 4 m de large (sans aérateur ni exutoire sur cette zone,
+    hors désenfumage des escaliers) ou sprinklée ; OU façade pare-flamme E 60 sur
+    6 m de hauteur.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.2.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_facade_combustibilite
+  domaine: Sécurité incendie
+  titre: Combustibilité des matériaux de façade (sans lame d'air ventilée)
+  obligation: >
+    Jusqu'à 10 m de hauteur : matériaux au moins Euroclasse D-s2d2. Au-delà de
+    10 m : au moins C-s2d0 (ou D-s2d2 sous 10 m et A2-s2d0 au-dessus). Plus on
+    monte, plus les matériaux doivent être peu combustibles (une façade en feu
+    propage l'incendie très vite vers le haut).
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.2.6
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+# -----------------------------------------------------------------------------
+# AMÉNAGEMENTS INTÉRIEURS
+# -----------------------------------------------------------------------------
+
+- id: incendie_reaction_revetements
+  domaine: Sécurité incendie
+  titre: Combustibilité des revêtements intérieurs
+  obligation: >
+    Minimums de réaction au feu : sols D(FL)-s1, murs C-s2d1, plafonds B-s1d0
+    (le plafond, où s'accumulent chaleur et fumées, est le plus exigeant).
+    Assouplissements admis en présence de sprinklers.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 6.4.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_cloisons_decors
+  domaine: Sécurité incendie
+  titre: Tenue au feu des cloisons légères et décors
+  obligation: >
+    L'ossature des cloisons de distribution non porteuses et des décors en relief
+    doit conserver une stabilité R 30 (ne pas s'effondrer prématurément sur les
+    occupants). Exigence levée pour ces éléments dans les immeubles de bureaux.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503 ; ITM-SST 1504 (bureaux)
+    article: Art. 6.2.3 ; ITM-SST 1504 art. 6
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_bois_encapsulage
+  domaine: Sécurité incendie
+  titre: Protection des structures bois (construction biosourcée)
+  obligation: >
+    Les éléments combustibles porteurs doivent être encapsulés sous un habillage
+    incombustible de capacité K2 30 (bâtiments moyens) ou K2 60 (bâtiments élevés),
+    pour empêcher le bois de s'enflammer pendant cette durée. Poteaux/poutres isolés
+    et bâtiments sprinklés exemptés.
+  reference:
+    texte: Prescriptions ITM-SST 1502 / 1503
+    article: Art. 6.4.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [construction_biosourcee, is_true]
+      - [categorie_hauteur, in, [moyen, eleve]]
+
+# -----------------------------------------------------------------------------
+# ESCALIERS ET PORTES
+# -----------------------------------------------------------------------------
+
+- id: incendie_escalier_marches
+  domaine: Sécurité incendie
+  titre: Escaliers — dimension des marches
+  obligation: >
+    Respecter 60 <= (2 x hauteur de marche + giron) <= 65 cm, avec une hauteur de
+    marche d'au plus 18 cm. Marches identiques dans une même volée (sécurité en
+    descente d'urgence).
+  reference:
+    texte: Prescriptions ITM-SST 1503 (et équivalents 1501 / 1502)
+    article: Art. 8.6.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_escalier_volee
+  domaine: Sécurité incendie
+  titre: Escaliers — longueur d'une volée
+  obligation: >
+    16 marches consécutives au maximum, puis un palier de repos d'une profondeur au
+    moins égale à la largeur de la volée (limite les chutes en cascade).
+  reference:
+    texte: Prescriptions ITM-SST 1503 (et équivalents 1501 / 1502)
+    article: Art. 8.6.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_escalier_rampes
+  domaine: Sécurité incendie
+  titre: Escaliers — mains courantes
+  obligation: >
+    Au moins une main courante (appui de fuite dans la fumée) ; deux si l'escalier
+    fait plus de 1,20 m de large ou est ouvert au public ; hauteur 0,80-1,00 m.
+    Mains courantes intermédiaires si largeur > 2,40 m et plus de 4 marches,
+    espacées de 1,20 à 2,40 m.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 6.5.4-6.5.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_porte_degagement
+  domaine: Sécurité incendie
+  titre: Portes — dégagement plat de part et d'autre
+  obligation: >
+    Au moins 1,00 m de palier plat (sans marche ni pente) en amont et en aval des
+    portes de circulation, portes coupe-feu/anti-fumée et sorties, pour pouvoir
+    ouvrir et passer même dans la cohue. Palier d'1 m obligatoire avant la première
+    marche si la porte donne sur un escalier.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 6.6.1-6.6.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_porte_coupe_feu
+  domaine: Sécurité incendie
+  titre: Portes coupe-feu — exigences générales
+  obligation: >
+    Porte coupe-feu certifiée, avec joints (qui gonflent à la chaleur) sur les deux
+    montants et le haut. Si maintenue ouverte, elle doit se refermer automatiquement
+    et instantanément dès le déclenchement de la détection.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.9
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+# -----------------------------------------------------------------------------
+# ÉVACUATION
+# -----------------------------------------------------------------------------
+
+- id: incendie_evac_largeur_couloirs
+  domaine: Sécurité incendie
+  titre: Évacuation — largeur des couloirs
+  obligation: >
+    Largeur = 0,6 cm par personne à évacuer, jamais moins de 1,20 m (1,00 m en
+    local technique de 20 personnes au plus). Le passage d'un brancard de pompier
+    doit toujours rester possible.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.4.1-8.4.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_evac_largeur_portes
+  domaine: Sécurité incendie
+  titre: Évacuation — largeur des portes de sortie
+  obligation: >
+    Toute issue ou sortie de secours offre au moins 0,90 m de passage libre. Le
+    débord d'une barre anti-panique (jusqu'à 10 cm) n'est pas déduit.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.4.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_evac_hauteur
+  domaine: Sécurité incendie
+  titre: Évacuation — hauteur libre des dégagements
+  obligation: >
+    Hauteur libre minimale de 2,20 m dans les couloirs et 2,0 m sous les portes de
+    sortie, pour circuler debout sous la couche de fumée chaude.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.4.3-8.4.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_evac_largeur_escaliers
+  domaine: Sécurité incendie
+  titre: Évacuation — largeur des escaliers
+  obligation: >
+    0,75 cm/personne en descente vers la sortie, 1,25 cm/personne en montée ;
+    jamais moins de 1,20 m ; escalier hélicoïdal compté pour moitié (coefficient
+    x2). Dans les bâtiments élevés, on dimensionne sur l'effectif cumulé des
+    6 niveaux successifs les plus peuplés.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.4.5-8.4.7
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_evac_ecart_escaliers
+  domaine: Sécurité incendie
+  titre: Évacuation — écart entre deux escaliers
+  obligation: >
+    Les accès de deux escaliers d'évacuation distincts doivent être éloignés d'au
+    moins 10 m (porte à porte), pour qu'un même foyer ne les neutralise pas tous
+    les deux.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.3.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_evac_distance_escalier_sortie
+  domaine: Sécurité incendie
+  titre: Évacuation — distance escalier vers sortie au niveau de référence
+  obligation: >
+    Au plus 25 m entre le bas de l'escalier et la sortie sur l'extérieur, au niveau
+    d'évacuation.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.3.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_evac_cul_de_sac_eleve
+  domaine: Sécurité incendie
+  titre: Évacuation — distance en cul-de-sac — élevé
+  obligation: >
+    Au plus 20 m dans une zone à sens de fuite unique. Au-delà de ce point, l'usager
+    doit disposer d'au moins deux directions d'évacuation pour ne pas être piégé.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 8.3.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+
+- id: incendie_evac_distance_escalier_eleve
+  domaine: Sécurité incendie
+  titre: Évacuation — distance maximale jusqu'à l'escalier — élevé
+  obligation: >
+    Au plus 55 m pour les niveaux situés à 7 m au plus du niveau d'accès des
+    secours, et 40 m pour les niveaux plus hauts (lié à la longueur des tuyaux
+    d'extinction).
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 8.3.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+
+- id: incendie_evac_recoupement_couloirs
+  domaine: Sécurité incendie
+  titre: Évacuation — recoupement des longs couloirs
+  obligation: >
+    Une porte anti-fumée (coupe-fumée « S ») au moins tous les 35 m pour éviter
+    l'enfumage de tout le niveau. La voie ne doit pas dépasser 10 % de pente ni
+    comporter une ou deux marches isolées.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 8.5.1-8.5.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_effectif_bureaux
+  domaine: Sécurité incendie
+  titre: Effectif théorique — bureaux
+  obligation: >
+    Pour dimensionner sorties et escaliers, on retient une densité d'une personne
+    pour 10 m² de surface utile, même si l'effectif réel est plus faible (marge de
+    sécurité).
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 8
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+# -----------------------------------------------------------------------------
+# DÉSENFUMAGE / GESTION DES FUMÉES
+# -----------------------------------------------------------------------------
+
+- id: incendie_desenfumage_surpression
+  domaine: Sécurité incendie
+  titre: Désenfumage — mise en surpression
+  obligation: >
+    Les volumes protégés (escaliers, sas) peuvent être mis en surpression entre
+    20 et 50 Pa : on y souffle de l'air pour que la fumée n'y entre pas, tout en
+    gardant les portes manœuvrables.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 10.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_desenfumage_cage_escalier
+  domaine: Sécurité incendie
+  titre: Désenfumage — exutoire en haut de cage d'escalier
+  obligation: >
+    Exutoire de fumées en partie haute de la cage, d'au moins 5 % de la surface au
+    sol de la cage et jamais moins de 1 m² (doublé si posé en paroi verticale),
+    ouverture automatique sur détection avec commandes manuelles. Ne s'applique pas
+    aux escaliers des bâtiments bas de type A.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 10.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    any:
+      - [categorie_hauteur, in, [moyen, eleve]]
+      - all:
+          - [categorie_hauteur, ==, bas]
+          - [sous_type, ==, B]
+
+- id: incendie_desenfumage_sous_sols
+  domaine: Sécurité incendie
+  titre: Désenfumage — escaliers desservant des sous-sols
+  obligation: >
+    Mise en surpression de la cage d'escalier si plus de 2 niveaux se trouvent sous
+    le niveau de sortie. Dans les bâtiments élevés B/C, les sas vers les cages
+    surpressées sont eux aussi soufflés en air, piloté par la détection.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 10.5.3-10.5.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_desenfumage_stockage
+  domaine: Sécurité incendie
+  titre: Désenfumage — réserves et locaux de stockage
+  obligation: >
+    À désenfumer si plus de 300 m² ou 1 000 m³ et dépourvus de fenêtre ouvrante
+    (>= 1 % de la surface), avec commande manuelle près de la porte. Seuils doublés
+    (600 m² / 2 000 m³) en présence de sprinklers.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 10.6
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_desenfumage_ascenseur_pompiers_eleve
+  domaine: Sécurité incendie
+  titre: Désenfumage — ascenseur des pompiers — élevé
+  obligation: >
+    La cage de l'ascenseur « pompiers » et ses paliers d'accès sont maintenus en
+    surpression d'air pendant l'incendie, pour que les secours montent sans fumée.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 10.8
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+
+# -----------------------------------------------------------------------------
+# ASCENSEURS, GAINES, ESCALIERS PROTÉGÉS
+# -----------------------------------------------------------------------------
+
+- id: incendie_ascenseur_dans_escalier
+  domaine: Sécurité incendie
+  titre: Ascenseur situé dans une cage d'escalier
+  obligation: >
+    Si l'ascenseur partage le volume de l'escalier de secours, sa gaine doit être en
+    matériaux incombustibles (Euroclasse A1 ou A2) pour ne pas transformer
+    l'escalier en cheminée. Le palier d'ascenseur peut alors servir de sas d'entrée.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.8.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_gaines_techniques
+  domaine: Sécurité incendie
+  titre: Gaines techniques traversant le compartimentage
+  obligation: >
+    Les gaines (câbles, tuyaux, ventilation) qui percent un mur ou un plancher
+    coupe-feu doivent elles-mêmes être coupe-feu EI 60 au minimum, sinon le feu
+    contournerait les barrières par ces conduits.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.10.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+- id: incendie_escalier_materiaux
+  domaine: Sécurité incendie
+  titre: Cage d'escalier de secours — matériaux interdits
+  obligation: >
+    Les escaliers d'évacuation verticaux (compartiments d'issue) ne doivent contenir
+    aucun matériau combustible biosourcé : le chemin de sortie doit rester le point
+    le plus sûr du bâtiment.
+  reference:
+    texte: Prescriptions ITM-SST 1501 / 1502 / 1503
+    article: Art. 7.4.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, in, [bas, moyen, eleve]]
+
+# -----------------------------------------------------------------------------
+# MOYENS DE SECOURS ET D'INTERVENTION
+# -----------------------------------------------------------------------------
+
+- id: incendie_colonnes_eleve
+  domaine: Sécurité incendie
+  titre: Colonnes incendie pour les pompiers — élevé
+  obligation: >
+    Colonnes incendie dans chaque escalier de secours : « sèches » (remplies par le
+    camion à l'arrivée) pour les types A et B ; « en charge » (déjà sous eau en
+    permanence) pour le type C, trop haut pour être alimenté à temps par le camion.
+    Elles desservent tous les étages sauf le niveau d'accès.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 15.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+
+- id: incendie_extinction_auto_obligatoire
+  domaine: Sécurité incendie
+  titre: Extinction automatique (sprinklers) — cas obligatoires
+  obligation: >
+    Sprinklers obligatoires dans les tours (bâtiment élevé type C) et dans les
+    locaux d'archives de plus de 600 m² ET 2 000 m³. Les autorités peuvent aussi
+    l'exiger au cas par cas selon la taille et la complexité du bâtiment.
+  reference:
+    texte: Prescriptions ITM-SST 1503 — Bâtiments élevés
+    article: Art. 15.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [categorie_hauteur, ==, eleve]
+      - [sous_type, ==, C]
+
+- id: incendie_detection_bureaux
+  domaine: Sécurité incendie
+  titre: Détection incendie — bureaux
+  obligation: >
+    Détection automatique d'incendie « intégrale » (couvrant l'ensemble des locaux,
+    pas seulement les circulations) obligatoire dans tout immeuble de bureaux,
+    recevant du public ou non.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 15.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+- id: incendie_detection_residentiel
+  domaine: Sécurité incendie
+  titre: Détection incendie — résidentiel/mixte
+  obligation: >
+    Détection intégrale reliée à une centrale dans les immeubles d'habitation
+    élevés ; au minimum des détecteurs autonomes (à pile) dans chaque chambre à
+    coucher et dans les voies d'évacuation pour les bâtiments bas et moyens.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 15.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_ria
+  domaine: Sécurité incendie
+  titre: Robinets d'incendie armés (RIA)
+  obligation: >
+    Non exigés dans le logement (résidentiel/mixte), ni dans les bureaux pour les
+    compartiments de moins de 400 m² sans risque particulier. Un RIA est un tuyau
+    souple sur dévidoir, relié à l'eau, qu'un occupant déroule pour un début
+    d'incendie.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux ; Guide CGDIS résidentiel/mixte
+    article: Art. 15.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    any:
+      - [regime_bureaux, is_true]
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_extincteurs_residentiel
+  domaine: Sécurité incendie
+  titre: Extincteurs — résidentiel/mixte
+  obligation: >
+    Au moins un extincteur d'au moins 9 UE (unités d'extinction, mesure de la
+    puissance de l'appareil) par étage et par cage d'escalier dans les parties
+    communes, complété par des extincteurs adaptés dans les commerces/bureaux et
+    devant les locaux techniques.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 15.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_personnel_securite_bureaux
+  domaine: Sécurité incendie
+  titre: Personnel de sécurité incendie — bureaux
+  obligation: >
+    Service de sécurité incendie requis à partir de 160 personnes ; agents M3 à
+    hauteur de 2 % des présents (au moins 1 par étage de plus de 400 m² de bureaux).
+    Qualification M2 pour bas/moyen/élevé A, M1 pour les tours B et C. Tranches
+    d'effectif : 160-500 / 500-2000 / plus de 2000.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 15.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+# -----------------------------------------------------------------------------
+# DISPOSITIONS SPÉCIFIQUES — BUREAUX (ITM-SST 1504)
+# -----------------------------------------------------------------------------
+
+- id: incendie_bureaux_paysagers
+  domaine: Sécurité incendie
+  titre: Bureaux paysagers (open space) — taille et protection
+  obligation: >
+    Plateau ouvert (sans cloison au-delà de 1,60 m) limité à 800 m² (doublé à
+    1 600 m² si sprinklers), entouré de parois coupe-feu EI 60 et de portes
+    EI 30-C. Jusqu'à 30 % de la surface peut être en bureaux fermés vitrés.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 7.1.1 / 7.1.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+- id: incendie_bureaux_combines
+  domaine: Sécurité incendie
+  titre: Bureaux combinés — taille et protection
+  obligation: >
+    Bureaux séparés par des cloisons hautes non coupe-feu, unité limitée à 400 m²
+    (dépassement ponctuel +10 % toléré ; doublé si sprinklers), entourée de parois
+    coupe-feu EI 60 et de portes EI 30-C.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 7.1.2 / 7.1.3
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+- id: incendie_bureau_cloisonne
+  domaine: Sécurité incendie
+  titre: Bureau cloisonné individuel
+  obligation: >
+    Bureau fermé de 50 m² au plus, délimité par des parois coupe-feu EI 30 et une
+    porte pleine.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 2.1 / 7.1.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+- id: incendie_bureaux_escalier_communication
+  domaine: Sécurité incendie
+  titre: Escalier interne reliant deux niveaux de bureaux
+  obligation: >
+    Escalier ouvert reliant deux étages sans recoupement coupe-feu admis si la
+    surface cumulée reste sous 1 200 m² en open space (800 m²/niveau) ou 600 m² en
+    bureaux combinés (400 m²/niveau) ; seuils doublés si sprinklers. L'ensemble
+    reste entouré de parois coupe-feu EI 60.
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 7.2.2-7.2.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+
+- id: incendie_bureaux_sas_moyen
+  domaine: Sécurité incendie
+  titre: Sas d'accès à l'escalier de secours — bureaux (moyen)
+  obligation: >
+    Sas tampon à parois EI 90 entre un plateau de bureaux et l'escalier de secours.
+    Sas non obligatoire si sprinklers, si la cage est en surpression (porte EI 60-C)
+    ou si l'étage fait moins de 300 m² (porte EI 60-C).
+  reference:
+    texte: Prescriptions ITM-SST 1504 — Bureaux
+    article: Art. 7.2.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_bureaux, is_true]
+      - [categorie_hauteur, ==, moyen]
+
+# -----------------------------------------------------------------------------
+# DISPOSITIONS SPÉCIFIQUES — RÉSIDENTIEL / MIXTE (Guide CGDIS)
+# -----------------------------------------------------------------------------
+
+- id: incendie_residentiel_taille_unite
+  domaine: Sécurité incendie
+  titre: Taille maximale d'une unité d'exploitation — résidentiel/mixte
+  obligation: >
+    Surface plafonnée par unité : logement 400 m², bureaux 400 m², profession
+    libérale 400 m², commerce 600 m². Une unité peut s'étendre sur 3 niveaux
+    (duplex/triplex) en bâtiment bas/moyen, mais sur un seul niveau en bâtiment
+    élevé.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 2.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_residentiel_cloisons_unite
+  domaine: Sécurité incendie
+  titre: Cloisons d'un logement / d'une unité — résidentiel/mixte
+  obligation: >
+    Chaque unité (traitée en risque moyen) est enfermée dans des parois coupe-feu
+    (R)EI 60, avec une porte palière au moins EI 30-CS (coupe-feu 30 min +
+    anti-fumée). En bâtiment bas/moyen avec sas, ces portes peuvent ne pas avoir de
+    ferme-porte automatique.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 7.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_residentiel_acces_sans_sas
+  domaine: Sécurité incendie
+  titre: Accès direct à l'escalier sans sas — résidentiel
+  obligation: >
+    Accès à l'escalier de secours sans sas tampon admis en bâtiment bas, et en
+    bâtiment moyen si 4 portes de logements au plus donnent sur l'escalier par
+    étage. Le couloir d'accès joue alors le rôle de sas.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 7.4.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+      - [categorie_hauteur, in, [bas, moyen]]
+
+- id: incendie_residentiel_locaux_risque
+  domaine: Sécurité incendie
+  titre: Petits locaux à risque sans coupe-feu — résidentiel
+  obligation: >
+    Pas de coupe-feu exigé pour les petits locaux annexes intégrés à une unité et
+    jugés à risque faible/moyen : archives ou stockage de 20 m² au plus, bureaux,
+    buanderie de moins de 20 kW, caves isolées de moins de 20 m².
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 7.5
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_residentiel_balcons
+  domaine: Sécurité incendie
+  titre: Balcons — résidentiel/mixte
+  obligation: >
+    Tout balcon doit présenter la même tenue au feu que la structure porteuse du
+    bâtiment, pour ne pas s'effondrer prématurément (les balcons servant parfois de
+    zone d'attente des secours).
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 5.1
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+
+- id: incendie_residentiel_plans_evac
+  domaine: Sécurité incendie
+  titre: Plans et consignes d'évacuation — résidentiel/mixte
+  obligation: >
+    Plans d'évacuation et consignes affichés à chaque étage dans les parties
+    communes dès que l'immeuble compte au moins 6 unités d'exploitation.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 14.2
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
+      - [nb_unites_exploitation, ">=", 6]
+
+- id: incendie_residentiel_alarme
+  domaine: Sécurité incendie
+  titre: Logique d'alarme — résidentiel/mixte avec détection complète
+  obligation: >
+    Alarme « sélective » (seul l'étage concerné est averti) dès l'activation d'un
+    détecteur ; alarme « générale » (évacuation de tout l'immeuble) sur
+    déclenchement d'un bouton-poussoir, l'activation de 2 détecteurs ou d'un
+    détecteur multicritère, ou une détection au parking.
+  reference:
+    texte: Guide CGDIS résidentiel/mixte
+    article: Art. 14.3-14.4
+    eli: https://112.public.lu/fr/legislation/preventionincendielisting.html
+  when:
+    all:
+      - [regime_residentiel_mixte, is_true]
