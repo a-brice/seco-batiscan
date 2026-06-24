@@ -1,0 +1,324 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #1a5c8a;
+  --color-primary-light: #e8f0f8;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #1a1a2e;
+  --color-text-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --radius: 8px;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ─── Layout ─── */
+
+.home {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--color-primary);
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+}
+
+/* ─── Address search ─── */
+
+.address-search {
+  margin-bottom: 1rem;
+}
+
+.address-search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.address-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.address-row input {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.address-row button {
+  padding: 0.6rem 1.25rem;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.address-row button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Options ─── */
+
+.options-details {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.options-details summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.options-details fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.options-details label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+/* ─── Error ─── */
+
+.error-banner {
+  background: #fef2f2;
+  color: var(--color-error);
+  border: 1px solid #fecaca;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+/* ─── Results ─── */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Map ─── */
+
+.map-container {
+  height: 320px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+/* ─── Sheet ─── */
+
+.sheet,
+.obligations,
+.dossier-view {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.sheet h2,
+.obligations h2,
+.dossier-view h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+}
+
+.sheet-block {
+  margin-bottom: 1rem;
+}
+
+.sheet-block:last-child {
+  margin-bottom: 0;
+}
+
+.sheet-block h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.sheet-block dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.sheet-block dt {
+  color: var(--color-text-muted);
+}
+
+.sheet-block dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* ─── Obligations ─── */
+
+.context-details {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.context-details summary {
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.context-details table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.4rem;
+}
+
+.context-details td {
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.context-details td:first-child {
+  color: var(--color-text-muted);
+  width: 50%;
+}
+
+.obligation-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.obligation-card:last-child {
+  margin-bottom: 0;
+}
+
+.obligation-card header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.obligation-card p {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.obligation-card footer {
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.obligation-card footer a {
+  color: var(--color-primary);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ─── Dossier view ─── */
+
+.prose {
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+/* ─── Actions ─── */
+
+.actions {
+  text-align: center;
+}
+
+.export-btn {
+  padding: 0.6rem 1.5rem;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.export-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Utils ─── */
+
+.empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 0.9rem;
+}
