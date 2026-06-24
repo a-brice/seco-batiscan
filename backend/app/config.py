@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     llm_base_url: str = "https://openrouter.ai/api/v1"
     llm_model: str = "openai/gpt-4o"
     llm_max_tokens: int = 2000
+    llm_max_input_chars: int = 20000
 
     # --- Environment ---
     env: str = "development"  # "development" | "production"

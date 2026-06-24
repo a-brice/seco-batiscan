@@ -42,6 +42,15 @@ async def write_dossier(payload: dict) -> str | None:
         + "\n\nRédige la synthèse de pré-évaluation."
     )
 
+    limit = settings.llm_max_input_chars
+    if len(user_content) > limit:
+        log.warning(
+            "Truncating user_content from %d to %d chars",
+            len(user_content),
+            limit,
+        )
+        user_content = user_content[:limit] + "\n\n[Contenu tronqué — le payload dépassait la limite.]"
+
     try:
         async with httpx.AsyncClient(timeout=60.0) as client:
             resp = await client.post(

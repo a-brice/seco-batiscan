@@ -14,6 +14,7 @@ export default function Home() {
   const [regimeResidentielMixte, setRegimeResidentielMixte] = useState(false);
   const [extinctionAuto, setExtinctionAuto] = useState(false);
   const [constructionBio, setConstructionBio] = useState(false);
+  const [llmReport, setLlmReport] = useState(false);
 
   const handleSearch = useCallback(
     (address: string) => {
@@ -24,10 +25,11 @@ export default function Home() {
         extinction_automatique: extinctionAuto,
         construction_biosourcee: constructionBio,
         nb_unites_exploitation: null,
+        generate_llm_report: llmReport,
       };
       search(req);
     },
-    [search, regimeBureaux, regimeResidentielMixte, extinctionAuto, constructionBio],
+    [search, regimeBureaux, regimeResidentielMixte, extinctionAuto, constructionBio, llmReport],
   );
 
   return (
@@ -61,6 +63,22 @@ export default function Home() {
         </fieldset>
       </details>
 
+      <div className="llm-toggle">
+        <label className="switch-row">
+          <input
+            type="checkbox"
+            checked={llmReport}
+            onChange={(e) => setLlmReport(e.target.checked)}
+          />
+          <span className="switch-label">Générer le rapport de synthèse (LLM)</span>
+        </label>
+        {llmReport && (
+          <p className="llm-warning">
+            ⏱ Le rapport peut prendre jusqu'à 5 minutes à générer.
+          </p>
+        )}
+      </div>
+
       {error && <div className="error-banner">{error}</div>}
 
       {data && (
@@ -85,6 +103,8 @@ export default function Home() {
                 regime_residentiel_mixte: regimeResidentielMixte,
                 extinction_automatique: extinctionAuto,
                 construction_biosourcee: constructionBio,
+                nb_unites_exploitation: null,
+                generate_llm_report: llmReport,
               }}
             />
           </div>

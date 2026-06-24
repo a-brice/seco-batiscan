@@ -48,8 +48,10 @@ async def build_dossier(
     request: Request, payload: DossierRequest, settings: SettingsDep
 ) -> Dossier:
     dossier = _build_dossier(payload, settings)
-    # exclude the (large) prose field from the LLM payload; it's what we're generating
-    dossier.redaction = await llm.write_dossier(dossier.model_dump(exclude={"redaction"}))
+    if payload.generate_llm_report:
+        dossier.redaction = await llm.write_dossier(
+            dossier.model_dump(exclude={"redaction"})
+        )
     return dossier
 
 
@@ -59,7 +61,10 @@ async def build_dossier_pdf(
     request: Request, payload: DossierRequest, settings: SettingsDep
 ) -> Response:
     dossier = _build_dossier(payload, settings)
-    dossier.redaction = await llm.write_dossier(dossier.model_dump(exclude={"redaction"}))
+    if payload.generate_llm_report:
+        dossier.redaction = await llm.write_dossier(
+            dossier.model_dump(exclude={"redaction"})
+        )
     pdf_bytes = render_dossier_pdf(dossier)
     return Response(
         content=pdf_bytes,

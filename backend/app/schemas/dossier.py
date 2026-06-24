@@ -18,6 +18,9 @@ class DossierRequest(BaseModel):
     construction_biosourcee: bool = False
     nb_unites_exploitation: int | None = None
 
+    # LLM report is opt-in because it can take several minutes.
+    generate_llm_report: bool = False
+
 
 class Dossier(BaseModel):
     adresse: str

@@ -78,6 +78,7 @@ export interface DossierRequest {
   extinction_automatique: boolean;
   construction_biosourcee: boolean;
   nb_unites_exploitation: number | null;
+  generate_llm_report: boolean;
 }
 
 export interface BuildingResponse {
