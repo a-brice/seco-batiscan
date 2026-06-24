@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Request, Response
 
 from ..api.deps import SettingsDep
+from ..config import get_settings
 from ..limiter import limiter
 from ..schemas.dossier import Dossier, DossierRequest
 from ..services import citygml, geocoding, llm, rules_engine, wms
@@ -42,7 +43,7 @@ def _build_dossier(payload: DossierRequest, settings) -> Dossier:
 
 
 @router.post("/dossier", response_model=Dossier)
-@limiter.limit("5/minute")
+@limiter.limit(lambda: get_settings().llm_rate_limit)
 async def build_dossier(
     request: Request, payload: DossierRequest, settings: SettingsDep
 ) -> Dossier:
@@ -53,7 +54,7 @@ async def build_dossier(
 
 
 @router.post("/dossier/pdf")
-@limiter.limit("5/minute")
+@limiter.limit(lambda: get_settings().llm_rate_limit)
 async def build_dossier_pdf(
     request: Request, payload: DossierRequest, settings: SettingsDep
 ) -> Response:
