@@ -56,9 +56,20 @@ ITM-SST 1501/1502/1503 (low/medium/high-rise buildings), ITM-SST 1504 (offices),
 and the CGDIS residential/mixed-use guide. Each entry carries an `obligation`
 written in plain language and a `reference` (text, article, ELI link).
 
+An obligation applies when its `when` condition matches the building context.
+Context fields:
+
+- `categorie_hauteur` - `bas` (≤7 m) | `moyen` (7–22 m) | `eleve` (>22 m)
+- `sous_type` - `A` / `B` / `C` (meaning depends on category)
+- `hauteur_m`, `extinction_automatique`, `construction_biosourcee`,
+  `regime_bureaux`, `regime_residentiel_mixte`, `nb_unites_exploitation`
+
+Conditions combine with `all` / `any` and operators like `==`, `in`, `>=`,
+`is_true` (e.g. `[categorie_hauteur, in, [bas, moyen]]`).
 
 ## Data sources (public, CC0)
 
 - **ACT geocoder** - `apiv3.geoportail.lu/geocode`
 - **WMS Open Data ACT** - `wms.geoportail.lu/opendata` (PCN cadastre, orthophoto)
 - **BD-L-BATI3D 2023** (CityGML LOD2.2) - `data.public.lu`
+- **ITM-SST 1501/1502/1503/1504** - `itm.public.lu`
