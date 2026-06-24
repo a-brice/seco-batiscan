@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     llm_model: str = "openai/gpt-4o"
     llm_max_tokens: int = 2000
 
+    # --- Environment ---
+    env: str = "development"  # "development" | "production"
+
     # --- Rate limiting (slowapi string, e.g. "2/minute", "1/second") ---
     llm_rate_limit: str = "2/minute"
 

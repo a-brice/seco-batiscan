@@ -15,10 +15,14 @@ def create_app() -> FastAPI:
     configure_logging()
     settings = get_settings()
 
+    is_prod = settings.env == "production"
+
     app = FastAPI(
         title="BâtiScan LU API",
         version="1.0.0",
         description="Address → sourced pre-assessment dossier (3D profile + applicable obligations).",
+        docs_url=None if is_prod else "/docs",
+        redoc_url=None if is_prod else "/redoc",
     )
 
     app.state.limiter = limiter
